@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>VOH AI</title>
+
+  <link rel="icon" href="/icons/voh-logo.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0f0f0f" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- BACKGROUND -->
+  <div id="bgGlow"></div>
+
+  <!-- TOP BAR -->
+  <div id="topBar">
+    <div class="logo">VOH AI</div>
+    <div class="statusDot"></div>
+  </div>
+
+  <!-- CHAT AREA -->
+  <div id="chat"></div>
+
+  <!-- FLOATING CONTROLS -->
+  <div id="controls">
+
+    <button class="circleBtn" onclick="startVoice()">🎤</button>
+
+    <button class="circleBtn stop" onclick="stopVoice()">🛑</button>
+
+    <button class="circleBtn" onclick="toggleSettings()">⚙️</button>
+
+  </div>
+
+  <!-- INPUT BAR -->
+  <div id="inputArea">
+
+    <input
+      id="userInput"
+      type="text"
+      placeholder="Message VOH AI..."
+    />
+
+    <button class="sendBtn"
+      onclick="sendMessage(document.getElementById('userInput').value)"
+    >
+      ➤
+    </button>
+
+  </div>
+
+  <!-- SETTINGS PANEL -->
+  <div id="settingsPanel">
+
+    <h3>Settings</h3>
+
+    <label>
+      <input type="checkbox" id="voiceToggle" checked />
+      Voice Output
+    </label>
+
+    <label>
+      <input type="checkbox" id="typingToggle" checked />
+      Typing Animation
+    </label>
+
+    <label>
+      <input type="checkbox" id="scrollToggle" checked />
+      Auto Scroll
+    </label>
+
+    <label>
+      <input type="checkbox" id="memoryToggle" checked />
+      Save Memory
+    </label>
+
+    <button onclick="clearMemory()">Clear Chat</button>
+
+  </div>
+
+  <!-- INSTALL POPUP -->
+  <div id="installPopup">
+    <p>📲 Install VOH AI for better experience</p>
+    <button id="install-btn">Install</button>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
+

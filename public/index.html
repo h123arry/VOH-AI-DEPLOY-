@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>VOH AI</title>
+
+  <link rel="icon" href="/icons/voh-logo.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0f0f0f" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- BACKGROUND -->
+  <div id="bgGlow"></div>
+
+  <!-- STATUS -->
+  <div id="status">
+    <div class="logo">VOH AI v2.9</div>
+  </div>
+
+  <!-- CHAT AREA -->
+  <div id="chat"></div>
+
+  <!-- CONTROLS -->
+  <div id="controls">
+
+    <button onclick="startVoice()">🎤 Talk</button>
+
+    <button onclick="stopVoice()">🛑 Stop</button>
+
+    <button onclick="toggleSettings()">⚙️</button>
+
+  </div>
+
+  <!-- INSTALL POPUP -->
+  <div id="installPopup">
+    <p>📲 Install VOH AI for a better experience</p>
+    <button id="install-btn">Install VOH AI</button>
+  </div>
+
+  <!-- SETTINGS PANEL -->
+  <div id="settingsPanel">
+
+    <h3>⚙️ VOH Settings</h3>
+
+    <label>
+      <input type="checkbox" id="voiceToggle" checked />
+      Voice Output
+    </label>
+
+    <label>
+      <input type="checkbox" id="typingToggle" checked />
+      Typing Animation
+    </label>
+
+    <label>
+      <input type="checkbox" id="scrollToggle" checked />
+      Auto Scroll
+    </label>
+
+    <label>
+      <input type="checkbox" id="memoryToggle" checked />
+      Save Conversations
+    </label>
+
+    <label>Speech Speed</label>
+    <input type="range" id="speedControl" min="0.7" max="1.5" step="0.1" value="1" />
+
+    <button onclick="clearMemory()">🗑️ Clear Chat</button>
+
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="app.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,74 +1,19 @@
-const CACHE_NAME = "voh-ai-v2";
-
-const urlsToCache = [
-  "/",
-  "/index.html",
-  "/style.css",
-  "/app.js",
-  "/manifest.json",
-  "/script.js"
-];
-
-// INSTALL
+const CACHE_NAME = "voh-ai-v3";
+const APP_FILES = ["/", "/index.html", "/style.css", "/app.js", "/script.js", "/manifest.json"];
 self.addEventListener("install", (event) => {
-  console.log("VOH AI Service Worker Installing...");
-
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_FILES)));
   self.skipWaiting();
-
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      console.log("VOH AI Caching Files");
-
-      return cache.addAll(urlsToCache);
-    })
-  );
 });
-
-// ACTIVATE
 self.addEventListener("activate", (event) => {
-  console.log("VOH AI Service Worker Activated");
-
-  event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
-        cacheNames.map((cache) => {
-          if (cache !== CACHE_NAME) {
-            console.log("Deleting old cache:", cache);
-
-            return caches.delete(cache);
-          }
-        })
-      );
-    })
-  );
-
+  event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)))));
   self.clients.claim();
 });
-
-// FETCH
 self.addEventListener("fetch", (event) => {
-  event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-
-      if (cachedResponse) {
-        return cachedResponse;
-      }
-
-      return fetch(event.request)
-        .then((networkResponse) => {
-
-          return caches.open(CACHE_NAME).then((cache) => {
-
-            cache.put(event.request, networkResponse.clone());
-
-            return networkResponse;
-          });
-
-        })
-        .catch(() => {
-          console.log("Offline mode active");
-        });
-
-    })
-  );
+  const request = event.request;
+  const url = new URL(request.url);
+  if (request.method !== "GET" || url.origin !== self.location.origin || url.pathname.startsWith("/api/")) return;
+  event.respondWith(fetch(request).then((response) => {
+    if (response.ok) caches.open(CACHE_NAME).then((cache) => cache.put(request, response.clone()));
+    return response;
+  }).catch(async () => (await caches.match(request)) || Response.error()));
 });

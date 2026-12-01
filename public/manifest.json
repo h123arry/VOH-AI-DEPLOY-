@@ -1,7 +1,7 @@
 {
-  "name": "VOH AI - Voice Assistant",
+  "name": "VOH AI \u2014 Conversational Assistant",
   "short_name": "VOH AI",
-  "description": "VOH AI is a futuristic voice-powered intelligent assistant created by VOICEOFHARRISON.",
+  "description": "A thoughtful assistant for everyday questions, ideas, learning, and code.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -14,7 +14,6 @@
   "theme_color": "#0f0f0f",
   "lang": "en",
   "dir": "ltr",
-
   "categories": [
     "productivity",
     "utilities",
@@ -22,7 +21,6 @@
     "assistant",
     "technology"
   ],
-
   "icons": [
     {
       "src": "/icons/icon-192.png",

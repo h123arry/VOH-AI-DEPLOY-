@@ -1,6 +1,6 @@
 {
   "name": "voh-ai",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "VOH AI — a conversational assistant for everyday questions and code.",
   "main": "server.js",
   "scripts": {
@@ -8,7 +8,11 @@
     "dev": "node --watch server.js",
     "test": "node --test"
   },
-  "keywords": ["ai", "chat", "assistant"],
+  "keywords": [
+    "ai",
+    "chat",
+    "assistant"
+  ],
   "author": "VOICEOFHARRISON",
   "license": "ISC",
   "type": "module",
